@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNest | Discover Your Next Story</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+
+<body class="bg-[#f8fafc] text-[#101a2e] antialiased">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-[#f8fafc]/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-6">
+
+            <a href="#home" class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-md bg-[#101a2e] text-white grid place-items-center">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" />
+                        <path d="M4 21V5" />
+                    </svg>
+                </span>
+                <span class="font-serif text-xl font-bold">BookNest</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm text-slate-600" aria-label="Main">
+                <a href="#home" class="hover:text-[#101a2e]">Home</a>
+                <a href="#about" class="hover:text-[#101a2e]">About</a>
+                <a href="#shop" class="hover:text-[#101a2e]">Shop</a>
+                <a href="#why" class="hover:text-[#101a2e]">Browse Books</a>
+
+                <a href="#contact" class="hover:text-[#101a2e]">Contact Us</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <a href="#"
+                    class="flex items-center gap-2 h-10 px-4 rounded-lg bg-[#101a2e] text-white text-sm font-medium hover:bg-[#2a44d4] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a44d4]">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+                    </svg>
+                    Cart
+                    <span
+                        class="min-w-5 h-5 px-1.5 rounded-full bg-white text-[#101a2e] text-xs font-bold grid place-items-center">0</span>
+                </a>
+
+                <!-- Mobile menu (works without JavaScript) -->
+                <details class="md:hidden relative">
+                    <summary
+                        class="list-none cursor-pointer w-10 h-10 grid place-items-center rounded-lg border border-slate-200 bg-white"
+                        aria-label="Open menu">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </summary>
+                    <div
+                        class="absolute right-0 mt-2 w-52 rounded-xl bg-white border border-slate-200 shadow-lg p-2 text-sm">
+                        <a href="#shop" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50">Shop</a>
+                        <a href="#why" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50">Why BookNest</a>
+                        <a href="#about" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50">About</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section id="home" class="border-b border-slate-200">
+            <div class="max-w-6xl mx-auto px-5 py-14 lg:py-20 grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center">
+
+                <div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">
+                        Books worth staying up for.
+                    </h1>
+                    <p class="mt-5 text-lg text-slate-600 max-w-md leading-relaxed">
+                        A small, carefully chosen shelf of technology, business, science and literature. Search by title
+                        or author and have it delivered.
+                    </p>
+
+                    <form action="#shop"
+                        class="mt-8 flex max-w-lg rounded-xl bg-white border border-slate-200 focus-within:border-[#2a44d4] focus-within:ring-2 focus-within:ring-[#2a44d4]/20 transition">
+                        <label for="hero-search" class="sr-only">Search books</label>
+                        <input id="hero-search" type="search" placeholder="Search by title or author"
+                            class="flex-1 min-w-0 bg-transparent px-4 py-3.5 text-base outline-none placeholder:text-slate-400">
+                        <button type="submit"
+                            class="m-1.5 px-5 rounded-lg bg-[#101a2e] text-white text-sm font-medium hover:bg-[#2a44d4] transition">Search</button>
+                    </form>
+
+                    <p class="mt-5 text-sm text-slate-500">
+                        <span class="font-medium text-[#101a2e]">1,200+ titles</span> in stock. Rated 4.9 out of 5 by
+                        readers.
+                    </p>
+                </div>
+
+                <!-- Hero book showcase -->
+                <div class="relative mx-auto w-full max-w-[540px] h-[360px] sm:h-[440px] lg:h-[470px]"
+                    aria-hidden="true">
+
+                    <!-- Glow and floor shadow -->
+                    <div class="absolute inset-x-4 top-10 bottom-16 rounded-full bg-[#2a44d4]/15 blur-3xl"></div>
+                    <div class="absolute inset-x-10 bottom-6 h-6 rounded-[50%] bg-[#101a2e]/15 blur-xl"></div>
+
+                    <!-- Back left: Design -->
+                    <div class="absolute left-0 top-[18%] w-[38%] z-0">
+                        <div class="animate-book-1">
+                            <div
+                                class="relative -rotate-6 transition-transform duration-300 hover:rotate-0 motion-reduce:transition-none">
+                                <div class="absolute top-1 bottom-1 -right-1.5 w-2 rounded-r-sm"
+                                    style="background:repeating-linear-gradient(90deg,#f4f0e6 0,#f4f0e6 2px,#d8d2c2 2px,#d8d2c2 3px)">
+                                </div>
+                                <div
+                                    class="relative aspect-[2/3] overflow-hidden rounded-l-sm rounded-r-md bg-[#d9c8ae] p-2.5 sm:p-4 flex flex-col justify-between shadow-[0_18px_30px_-12px_rgba(16,26,46,.5)]">
+                                    <svg class="absolute -right-6 -top-6 w-28 h-28 text-[#725a3e]/40"
+                                        viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <circle cx="50" cy="50" r="12" />
+                                        <circle cx="50" cy="50" r="24" />
+                                        <circle cx="50" cy="50" r="36" />
+                                        <circle cx="50" cy="50" r="48" />
+                                    </svg>
+                                    <div
+                                        class="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/25 to-transparent">
+                                    </div>
+                                    <span
+                                        class="relative text-[10px] sm:text-xs font-medium text-[#725a3e]">Creative</span>
+                                    <div class="relative">
+                                        <p class="text-[10px] sm:text-xs text-[#725a3e]">The Art of</p>
+                                        <h3
+                                            class="font-serif text-base sm:text-2xl lg:text-3xl font-bold text-[#453a2e]">
+                                            Design</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Back right: The Glass Harbor -->
+                    <div class="absolute right-0 top-[22%] w-[38%] z-0">
+                        <div class="animate-book-3">
+                            <div
+                                class="relative rotate-6 transition-transform duration-300 hover:rotate-0 motion-reduce:transition-none">
+                                <div class="absolute top-1 bottom-1 -right-1.5 w-2 rounded-r-sm"
+                                    style="background:repeating-linear-gradient(90deg,#f4f0e6 0,#f4f0e6 2px,#d8d2c2 2px,#d8d2c2 3px)">
+                                </div>
+                                <div
+                                    class="relative aspect-[2/3] overflow-hidden rounded-l-sm rounded-r-md bg-[#2a44d4] text-white p-2.5 sm:p-4 flex flex-col justify-between shadow-[0_18px_30px_-12px_rgba(16,26,46,.5)]">
+                                    <svg class="absolute inset-x-0 top-8 w-full text-white/30" viewBox="0 0 100 50"
+                                        fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <circle cx="72" cy="12" r="7" />
+                                        <path d="M0 30q12-8 25 0t25 0 25 0 25 0" />
+                                        <path d="M0 40q12-8 25 0t25 0 25 0 25 0" />
+                                        <path d="M0 50q12-8 25 0t25 0 25 0 25 0" />
+                                    </svg>
+                                    <div
+                                        class="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/25 to-transparent">
+                                    </div>
+                                    <span
+                                        class="relative text-[10px] sm:text-xs font-medium text-blue-100">Fiction</span>
+                                    <h3
+                                        class="relative font-serif text-base sm:text-2xl lg:text-3xl font-bold leading-tight">
+                                        The Glass Harbor</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Front center: Silent Architecture -->
+                    <div class="absolute left-[25%] top-[3%] w-[50%] z-10">
+                        <div class="animate-book-2">
+                            <div
+                                class="relative transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none">
+                                <div class="absolute top-1.5 bottom-1.5 -right-2 w-2.5 rounded-r-sm"
+                                    style="background:repeating-linear-gradient(90deg,#f4f0e6 0,#f4f0e6 2px,#d8d2c2 2px,#d8d2c2 3px)">
+                                </div>
+                                <div
+                                    class="relative aspect-[2/3] overflow-hidden rounded-l-sm rounded-r-md bg-[#101a2e] text-white p-3.5 sm:p-6 flex flex-col justify-between shadow-[0_30px_50px_-14px_rgba(16,26,46,.65)]">
+                                    <svg class="absolute inset-x-0 top-10 w-full text-blue-400/50" viewBox="0 0 100 60"
+                                        fill="none" stroke="currentColor" stroke-width="1.2">
+                                        <path
+                                            d="M8 60V30h14v30M26 60V14h16v46M46 60V24h12v46M62 60V8h14v52M80 60V34h12v26" />
+                                        <path d="M12 38h6M12 46h6M31 22h6M31 32h6M31 42h6M67 16h4M67 26h4M67 36h4" />
+                                    </svg>
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent">
+                                    </div>
+                                    <div
+                                        class="absolute inset-y-0 left-0 w-3.5 bg-gradient-to-r from-black/40 to-transparent">
+                                    </div>
+                                    <span class="relative text-[10px] sm:text-xs font-medium text-blue-300">BookNest
+                                        pick</span>
+                                    <div class="relative">
+                                        <div class="w-10 h-1 bg-blue-500 mb-3 sm:mb-4"></div>
+                                        <h3 class="font-serif text-xl sm:text-3xl lg:text-4xl font-bold leading-tight">
+                                            Silent Architecture</h3>
+                                        <p class="text-[10px] sm:text-xs text-slate-300 mt-2 sm:mt-3">Stories and ideas
+                                        </p>
+                                    </div>
+                                </div>
+                                <div
+                                    class="absolute -top-3 -right-4 w-14 h-14 rounded-full bg-[#f2c94c] text-[#101a2e] text-[11px] font-bold leading-tight grid place-items-center text-center rotate-12 shadow-md">
+                                    New<br>arrival</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Shop -->
+        <section id="shop" class="py-16 lg:py-20">
+            <div class="max-w-7xl mx-auto px-5">
+
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <h2 class="font-serif text-3xl font-bold text-slate-900">Shop books</h2>
+                        <p class="text-slate-600 mt-2">
+                            <span id="book-count">0</span> books
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <label for="shop-search" class="sr-only">Search books</label>
+                        <input id="shop-search" type="search" placeholder="Search"
+                            class="h-10 w-full sm:w-52 rounded-lg bg-white border border-slate-200 px-3.5 text-sm outline-none focus:border-blue-600">
+
+                        <label for="sort" class="sr-only">Sort by</label>
+                        <select id="sort"
+                            class="h-10 rounded-lg bg-white border border-slate-200 px-3 text-sm outline-none focus:border-blue-600">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: low to high</option>
+                            <option value="price-high">Price: high to low</option>
+                            <option value="title">Title A to Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Category filter -->
+                <div class="flex gap-2 overflow-x-auto pb-1 mb-10" role="group" aria-label="Categories">
+                    <button type="button" data-category="All"
+                        class="category-btn shrink-0 h-9 px-4 rounded-full border border-slate-900 bg-slate-900 text-white text-sm font-medium">
+                        All
+                    </button>
+
+                    <button type="button" data-category="Technology"
+                        class="category-btn shrink-0 h-9 px-4 rounded-full border border-slate-200 bg-white text-slate-700 text-sm font-medium">
+                        Technology
+                    </button>
+
+                    <button type="button" data-category="Business"
+                        class="category-btn shrink-0 h-9 px-4 rounded-full border border-slate-200 bg-white text-slate-700 text-sm font-medium">
+                        Business
+                    </button>
+
+                    <button type="button" data-category="Science"
+                        class="category-btn shrink-0 h-9 px-4 rounded-full border border-slate-200 bg-white text-slate-700 text-sm font-medium">
+                        Science
+                    </button>
+
+                    <button type="button" data-category="Literature"
+                        class="category-btn shrink-0 h-9 px-4 rounded-full border border-slate-200 bg-white text-slate-700 text-sm font-medium">
+                        Literature
+                    </button>
+                </div>
+
+                <!-- Book grid -->
+                <div id="book-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Latest Arrivals -->
+        <section id="arrivals" class="py-16 lg:py-20 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-5">
+
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <h2 class="font-serif text-3xl font-bold text-slate-900">
+                            Latest arrivals
+                        </h2>
+                        <p class="text-slate-600 mt-2">
+                            Fresh on the shelf this week.
+                        </p>
+                    </div>
+
+                    <a href="#shop" class="text-sm font-semibold text-blue-600 hover:text-blue-700 transition">
+                        Shop all books
+                    </a>
+                </div>
+
+                <div id="latest-books"
+                    class="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible lg:grid lg:grid-cols-4 lg:gap-6">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Why BookNest -->
+        <section id="why" class="border-y border-slate-200 py-16">
+            <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-3 gap-10">
+                <div>
+                    <h3 class="font-serif text-xl font-bold">Delivered fast</h3>
+                    <p class="text-slate-600 mt-2 leading-relaxed">Orders are packed the same day and sent straight to
+                        your door.</p>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl font-bold">Safe checkout</h3>
+                    <p class="text-slate-600 mt-2 leading-relaxed">Your payment details are encrypted and never stored
+                        on our servers.</p>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl font-bold">Chosen by people who read</h3>
+                    <p class="text-slate-600 mt-2 leading-relaxed">Every title is picked by hand, so you spend less time
+                        scrolling and more time reading.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="py-16 lg:py-24">
+            <div class="max-w-6xl mx-auto px-5">
+                <div
+                    class="rounded-2xl bg-[#101a2e] text-white px-8 py-14 lg:px-16 lg:py-20 grid lg:grid-cols-[1.2fr_1fr] gap-10 items-center">
+                    <div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">Every great journey begins
+                            with a book.</h2>
+                        <p class="mt-5 text-slate-300 leading-relaxed max-w-lg">
+                            Whether you are learning something new, exploring another world or just taking a quiet hour
+                            for yourself, we help you find the next thing to read.
+                        </p>
+                    </div>
+                    <div class="lg:text-right">
+                        <a href="#shop"
+                            class="inline-flex h-12 items-center px-7 rounded-lg bg-white text-[#101a2e] font-semibold hover:bg-slate-100 transition">Start
+                            shopping</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200" id="contact">
+        <div class="max-w-6xl mx-auto px-5 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div>
+                <p class="font-serif text-xl font-bold">BookNest</p>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed max-w-xs">Meaningful stories, useful knowledge and
+                    ideas worth sharing.</p>
+            </div>
+            <div>
+                <h3 class="font-semibold text-sm">Explore</h3>
+                <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
+                    <li><a href="#home" class="hover:text-[#101a2e]">Home</a></li>
+                    <li><a href="#shop" class="hover:text-[#101a2e]">Shop books</a></li>
+                    <li><a href="#about" class="hover:text-[#101a2e]">About</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-semibold text-sm">Customer service</h3>
+                <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
+                    <li><a href="#" class="hover:text-[#101a2e]">Contact us</a></li>
+                    <li><a href="#" class="hover:text-[#101a2e]">Shipping information</a></li>
+                    <li><a href="#" class="hover:text-[#101a2e]">Returns and refunds</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-semibold text-sm">My account</h3>
+                <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
+                    <li><a href="#" class="hover:text-[#101a2e]">Log in</a></li>
+                    <li><a href="#" class="hover:text-[#101a2e]">Register</a></li>
+                    <li><a href="#" class="hover:text-[#101a2e]">My orders</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-slate-200">
+            <p class="max-w-6xl mx-auto px-5 py-5 text-xs text-slate-500">© 2026 BookNest. All rights reserved.</p>
+        </div>
+    </footer>
+    <script type="module" src="./src/js/main.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+/* Tailwind CSS v4 (Vite plugin). If you use Tailwind v3, replace the first line with:
+   @tailwind base; @tailwind components; @tailwind utilities; */
+@import "tailwindcss";
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.font-serif {
+    font-family: "Literata", Georgia, serif;
+}
+
+/* Hero book showcase: covers float gently, staggered */
+@keyframes book-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.animate-book-1 {
+    animation: book-float 5s ease-in-out infinite;
+}
+
+.animate-book-2 {
+    animation: book-float 6s ease-in-out 0.5s infinite;
+}
+
+.animate-book-3 {
+    animation: book-float 5.5s ease-in-out 1s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .animate-book-1,
+    .animate-book-2,
+    .animate-book-3 {
+        animation: none;
+    }
+}
