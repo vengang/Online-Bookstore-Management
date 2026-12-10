@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean Systems Architecture — BookNest</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="bg-[#F8FAFC] text-slate-900 font-sans antialiased min-h-screen">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-[#f8fafc]/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-6">
+
+            <!-- Brand Logo -->
+            <a href="./index.html" class="flex items-center gap-2.5 text-[#101a2e]">
+                <span class="w-8 h-8 rounded-md bg-[#101a2e] text-white grid place-items-center">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" />
+                        <path d="M4 21V5" />
+                    </svg>
+                </span>
+                <span class="font-serif text-xl font-bold">BookNest</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600" aria-label="Main">
+                <a href="./index.html" class="hover:text-blue-600 transition-colors duration-200">Home</a>
+                <a href="./browsebook.html" class="text-blue-600 font-semibold transition-colors duration-200">Browse
+                    Books</a>
+                <a href="./index.html#about" class="hover:text-blue-600 transition-colors duration-200">About</a>
+                <a href="./index.html#shop" class="hover:text-blue-600 transition-colors duration-200">Shop</a>
+                <a href="./index.html#contact" class="hover:text-blue-600 transition-colors duration-200">Contact
+                    Us</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2">
+                <div id="auth-nav" class="flex items-center gap-2"></div>
+                <a href="./cart.html"
+                    class="flex items-center gap-2 h-10 px-4 rounded-lg bg-[#101a2e] text-white text-sm font-medium hover:bg-[#2a44d4] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a44d4]">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+                    </svg>
+                    <span>Cart</span>
+                    <span id="cartCount"
+                        class="min-w-5 h-5 px-1.5 rounded-full bg-white text-[#101a2e] text-xs font-bold grid place-items-center">0</span>
+                </a>
+
+                <!-- Mobile Menu (HTML-only, no JS) -->
+                <details class="md:hidden relative">
+                    <summary
+                        class="list-none cursor-pointer w-10 h-10 grid place-items-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                        aria-label="Open menu">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </summary>
+                    <nav aria-label="Mobile"
+                        class="absolute right-0 mt-2 w-52 rounded-xl bg-white border border-slate-200 shadow-lg p-2 text-sm font-medium text-slate-700">
+                        <a href="./index.html" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50">Home</a>
+                        <a href="./browsebook.html"
+                            class="block px-3 py-2.5 rounded-lg bg-blue-50 text-blue-600 font-semibold">Browse Books</a>
+                        <a href="./index.html#about" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50">About</a>
+                        <a href="./index.html#shop" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50">Shop</a>
+                        <a href="./index.html#contact" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50">Contact
+                            Us</a>
+                    </nav>
+                </details>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="max-w-6xl mx-auto py-8 px-4 sm:px-8">
+        <!-- Top Back Link -->
+        <a href="./index.html#shop"
+            class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors mb-6">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+            </svg>
+            <span>Back to Catalogue</span>
+        </a>
+
+        <!-- Main Product Card -->
+        <main class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-10 lg:p-12">
+            <div id="book-detail"></div>
+        </main>
+    </div>
+    <!-- similar books -->
+    <section id="arrivals" class="py-16 lg:py-20 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class=" sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <h2 class="font-serif text-3xl font-bold text-slate-900">
+                        Similar Books
+                    </h2>
+                </div>
+            </div>
+
+            <div id="similar-books"
+                class="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible lg:grid lg:grid-cols-4 lg:gap-6">
+            </div>
+
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="border-t border-slate-200" id="contact">
+        <div class="max-w-6xl mx-auto px-5 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div>
+                <p class="font-serif text-xl font-bold">BookNest</p>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed max-w-xs">Meaningful stories, useful knowledge and
+                    ideas worth sharing.</p>
+            </div>
+            <div>
+                <h3 class="font-semibold text-sm">Explore</h3>
+                <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
+                    <li><a href="./index.html#home" class="hover:text-[#101a2e]">Home</a></li>
+                    <li><a href="./index.html#shop" class="hover:text-[#101a2e]">Shop books</a></li>
+                    <li><a href="./index.html#about" class="hover:text-[#101a2e]">About</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-semibold text-sm">Customer service</h3>
+                <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
+                    <li><a href="#" class="hover:text-[#101a2e]">Contact us</a></li>
+                    <li><a href="#" class="hover:text-[#101a2e]">Shipping information</a></li>
+                    <li><a href="#" class="hover:text-[#101a2e]">Returns and refunds</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-semibold text-sm">My account</h3>
+                <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
+                    <li><a href="./login.html" class="hover:text-[#101a2e]">Log in</a></li>
+                    <li><a href="#" class="hover:text-[#101a2e]">Register</a></li>
+                    <li><a href="#" class="hover:text-[#101a2e]">My orders</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-slate-200">
+            <p class="max-w-6xl mx-auto px-5 py-5 text-xs text-slate-500">© 2026 BookNest. All rights reserved.</p>
+        </div>
+    </footer>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/bookdetail.js"></script>
+    <script type="module" src="../js/similarbooks.js"></script>
+</body>
+
+</html>
