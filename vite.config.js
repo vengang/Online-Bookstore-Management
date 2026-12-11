@@ -9,6 +9,8 @@ function pagesRedirectPlugin() {
     '/browsebook.html': '/src/pages/browsebook.html',
     '/view_detail.html': '/src/pages/view_detail.html',
     '/cart.html': '/src/pages/cart.html',
+    '/orders.html': '/src/pages/orders.html',
+    '/account.html': '/src/pages/account.html',
     '/login.html': '/src/pages/login.html',
     '/admin.html': '/src/pages/admin.html',
   }
@@ -42,6 +44,8 @@ export default defineConfig({
         browsebook: resolve(process.cwd(), 'src/pages/browsebook.html'),
         view_detail: resolve(process.cwd(), 'src/pages/view_detail.html'),
         cart: resolve(process.cwd(), 'src/pages/cart.html'),
+        orders: resolve(process.cwd(), 'src/pages/orders.html'),
+        account: resolve(process.cwd(), 'src/pages/account.html'),
         login: resolve(process.cwd(), 'src/pages/login.html'),
         admin: resolve(process.cwd(), 'src/pages/admin.html'),
       },

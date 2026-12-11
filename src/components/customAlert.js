@@ -41,7 +41,7 @@ function getToastContainer() {
     if (!container) {
         container = document.createElement("div");
         container.id = CONTAINER_ID;
-        container.className = "fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2.5 pointer-events-none";
+        container.className = "fixed bottom-5 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col-reverse gap-2.5 pointer-events-none";
         document.body.appendChild(container);
     }
     return container;
@@ -49,7 +49,7 @@ function getToastContainer() {
 
 function dismissToast(toast) {
     if (!toast || !toast.parentNode) return;
-    toast.classList.add("opacity-0", "translate-x-4");
+    toast.classList.add("opacity-0", "translate-y-4");
     setTimeout(() => {
         toast.remove();
     }, 200);
@@ -70,7 +70,7 @@ export function showAlert(message, type = "info", options = {}) {
     const toast = document.createElement("div");
     toast.setAttribute("role", type === "error" ? "alert" : "status");
     toast.setAttribute("aria-live", "polite");
-    toast.className = `pointer-events-auto relative overflow-hidden rounded-2xl border shadow-lg p-4 transition-all duration-200 opacity-0 translate-x-4 ${variant.wrapper}`;
+    toast.className = `pointer-events-auto relative overflow-hidden rounded-2xl border shadow-lg p-4 transition-all duration-200 opacity-0 translate-y-4 ${variant.wrapper}`;
 
     toast.innerHTML = `
         <div class="absolute inset-y-0 left-0 w-1 ${variant.bar}"></div>
@@ -104,7 +104,7 @@ export function showAlert(message, type = "info", options = {}) {
     container.appendChild(toast);
 
     requestAnimationFrame(() => {
-        toast.classList.remove("opacity-0", "translate-x-4");
+        toast.classList.remove("opacity-0", "translate-y-4");
     });
 
     const closeBtn = toast.querySelector("[data-toast-close]");

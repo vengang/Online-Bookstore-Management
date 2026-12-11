@@ -9,10 +9,70 @@ html {
 
 body {
     font-family: "DM Sans", Arial, sans-serif;
+    overflow-x: clip;
 }
 
 .font-serif {
     font-family: "Literata", Georgia, serif;
+}
+
+/* Horizontal snap cards on mobile/tablet before lg:grid kicks in */
+#latest-books > article,
+#similar-books > article {
+    flex: 0 0 min(78vw, 270px);
+    scroll-snap-align: start;
+}
+
+@media (min-width: 1024px) {
+    #latest-books > article,
+    #similar-books > article {
+        flex: initial;
+    }
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Sticky header elevation on scroll */
+header.header-scrolled {
+    box-shadow: 0 4px 20px -8px rgba(16, 26, 46, 0.12);
+}
+
+/* Scroll reveal animations */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.reveal-on-scroll.reveal-fade {
+    transform: none;
+}
+
+.reveal-on-scroll.reveal-left {
+    transform: translateX(-24px);
+}
+
+.reveal-on-scroll.reveal-right {
+    transform: translateX(24px);
+}
+
+.reveal-on-scroll.reveal-scale {
+    transform: scale(0.96);
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* Hero book showcase: covers float gently, staggered */
@@ -43,6 +103,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 
     .animate-book-1,

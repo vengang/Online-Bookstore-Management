@@ -30,7 +30,10 @@ const discountBanner = document.getElementById("discount-banner");
 const checkoutBtn = document.getElementById("checkout-btn");
 const checkoutSuccess = document.getElementById("checkout-success");
 const checkoutSummaryText = document.getElementById("checkout-summary-text");
-
+const checkoutNameInput = document.getElementById("checkout-name");
+const checkoutAddressInput = document.getElementById("checkout-address");
+const checkoutPaymentSelect = document.getElementById("checkout-payment");
+// add to card 
 function hydrateCartItem(item) {
     const latest = getBooks().find((b) => b.id === item.id);
     if (!latest) return item;
@@ -39,15 +42,15 @@ function hydrateCartItem(item) {
         quantity: item.quantity
     };
 }
-
+// render
 function createCartItemRow(item) {
     const lineTotal = item.price * item.quantity;
     const atMin = item.quantity <= 1;
     const atMax = item.quantity >= item.stock;
 
     return `
-        <article class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row gap-4 sm:gap-5">
-            <a href="./view_detail.html?id=${item.id}" class="w-24 sm:w-28 aspect-[4/5] shrink-0 rounded-xl overflow-hidden bg-slate-100 block">
+        <article class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-xs flex flex-row gap-3.5 sm:gap-5">
+            <a href="./view_detail.html?id=${item.id}" class="w-20 sm:w-28 aspect-[4/5] shrink-0 rounded-xl overflow-hidden bg-slate-100 block">
                 <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
             </a>
 
@@ -120,7 +123,7 @@ function createCartItemRow(item) {
         </article>
     `;
 }
-
+// calcul datail price of card
 function calculateTotals(items) {
     const totalQty = items.reduce((sum, item) => sum + item.quantity, 0);
     const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -130,11 +133,12 @@ function calculateTotals(items) {
 
     return { totalQty, subtotal, qualifiesForDiscount, discount, total };
 }
-
+// display all fun 
 function renderCart() {
     if (!cartItemsContainer) return;
 
     const user = getCurrentUser();
+    // check login status
     if (!user) {
         if (cartSubtitle) {
             cartSubtitle.textContent = "Sign in required to manage your cart";
@@ -142,6 +146,7 @@ function renderCart() {
         if (cartAuthLink && typeof window !== "undefined") {
             cartAuthLink.setAttribute("href", getLoginUrl(`${window.location.pathname}${window.location.search}`));
         }
+
         cartAuthRequired?.classList.remove("hidden");
         cartEmpty?.classList.add("hidden");
         cartContent?.classList.add("hidden");
@@ -153,13 +158,18 @@ function renderCart() {
 
     cartAuthRequired?.classList.add("hidden");
 
+    if (checkoutNameInput && !checkoutNameInput.value) {
+        checkoutNameInput.value = user.name || user.username;
+    }
+
+    // get card item 
     const items = getCard().map(hydrateCartItem);
     const { totalQty, subtotal, qualifiesForDiscount, discount, total } = calculateTotals(items);
 
     if (cartSubtitle) {
         cartSubtitle.textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"} in your cart`;
     }
-
+    // add and remove visivle part
     const isEmpty = items.length === 0;
     cartEmpty?.classList.toggle("hidden", !isEmpty);
     cartContent?.classList.toggle("hidden", isEmpty);
@@ -236,11 +246,28 @@ checkoutBtn?.addEventListener("click", () => {
     const items = getCard().map(hydrateCartItem);
     if (items.length === 0) return;
 
+    const customerName = (checkoutNameInput?.value || user.name || user.username).trim();
+    const address = (checkoutAddressInput?.value || "").trim();
+    const paymentMethod = checkoutPaymentSelect?.value || "Cash on Delivery";
+
+    if (checkoutAddressInput && !address) {
+        showAlert("Please enter your delivery address before placing the order.", "warning", {
+            title: "Address required"
+        });
+        checkoutAddressInput.focus();
+        return;
+    }
+
     const { totalQty, subtotal, discount, total } = calculateTotals(items);
+    const orderId = `ORD-${Date.now().toString().slice(-6)}`;
     decrementBookStock(items);
     recordOrder({
-        id: `ORD-${Date.now().toString().slice(-6)}`,
+        id: orderId,
         username: user.username,
+        customerName,
+        address: address || "Store Pickup / Standard Delivery",
+        paymentMethod,
+        status: "Processing",
         itemCount: totalQty,
         subtotal,
         discount,
@@ -249,17 +276,25 @@ checkoutBtn?.addEventListener("click", () => {
         items: items.map((item) => ({
             id: item.id,
             title: item.title,
+            author: item.author,
+            image: item.image,
             quantity: item.quantity,
             price: item.price
         }))
     });
     clearCard();
+    if (checkoutAddressInput) checkoutAddressInput.value = "";
     renderCart();
 
     if (checkoutSummaryText) {
-        checkoutSummaryText.textContent = `Confirmed ${totalQty} ${totalQty === 1 ? "book" : "books"} for a total of $${total.toFixed(2)}. Same-day dispatch is underway.`;
+        checkoutSummaryText.textContent = `Order ${orderId} confirmed (${totalQty} ${totalQty === 1 ? "book" : "books"}, $${total.toFixed(2)} via ${paymentMethod}).`;
     }
     checkoutSuccess?.classList.remove("hidden");
+    showAlert(`Order ${orderId} placed successfully!`, "success", {
+        title: "Order Confirmed",
+        actionLabel: "View Orders",
+        actionHref: "./orders.html"
+    });
 });
 
 renderCart();

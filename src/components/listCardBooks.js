@@ -14,9 +14,9 @@ export function createBookListItem(book) {
             : "In Stock";
 
     return `
-        <article class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-5 shadow-xs hover:shadow-md transition">
+        <article class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 flex flex-row gap-4 sm:gap-5 shadow-xs hover:shadow-md transition">
 
-            <div class="w-full sm:w-28 aspect-[4/5] shrink-0 rounded-xl overflow-hidden bg-slate-100">
+            <div class="w-20 sm:w-28 aspect-[4/5] shrink-0 rounded-xl overflow-hidden bg-slate-100">
                 <img src="${book.image}"
                     alt="${book.title}"
                     class="w-full h-full object-cover">

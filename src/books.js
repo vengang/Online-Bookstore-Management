@@ -221,3 +221,36 @@ export function recordOrder(order) {
     localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
     return orders;
 }
+
+export function restoreBookStock(orderItems) {
+    const currentBooks = getBooks();
+    const updated = currentBooks.map((book) => {
+        const returned = orderItems.find((item) => item.id === book.id);
+        if (!returned) return book;
+        return {
+            ...book,
+            stock: book.stock + returned.quantity
+        };
+    });
+    saveBooks(updated);
+    return updated;
+}
+
+export function updateOrderStatus(orderId, nextStatus) {
+    const orders = getOrders();
+    let updatedOrder = null;
+
+    const nextOrders = orders.map((order) => {
+        if (order.id !== orderId) return order;
+        const prevStatus = order.status || "Processing";
+        if (prevStatus !== "Cancelled" && nextStatus === "Cancelled" && Array.isArray(order.items)) {
+            restoreBookStock(order.items);
+        }
+        updatedOrder = { ...order, status: nextStatus };
+        return updatedOrder;
+    });
+
+    if (!updatedOrder) return null;
+    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(nextOrders));
+    return updatedOrder;
+}
