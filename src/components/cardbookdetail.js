@@ -139,7 +139,7 @@ export function createCardDetail(book) {
                     id="addToCartBtn"
                     type="button"
                     ${!isInStock ? "disabled" : ""}
-                    class="flex-1 min-w-[220px] h-12 px-6 rounded-xl
+                    class="w-full sm:w-auto sm:flex-1 sm:min-w-[220px] h-12 px-6 rounded-xl
                     ${isInStock
             ? "bg-blue-600 hover:bg-blue-700 cursor-pointer"
             : "bg-slate-400 cursor-not-allowed"}

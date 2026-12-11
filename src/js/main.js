@@ -5,6 +5,7 @@ import { getBooks } from "../books.js";
 import { createBookCard } from "../components/cardbook.js";
 import { addToCard, updateCardCount } from "../addtocard.js";
 import { getCurrentUser, signOut, getLoginUrl } from "./auth.js";
+import { initScrollAnimations } from "./scrollAnimations.js";
 
 // get html elements
 
@@ -14,42 +15,60 @@ const latestBooks = document.getElementById("latest-books");
 const authNav = document.getElementById("auth-nav");
 
 function renderAuthNav() {
-    if (!authNav) return;
-
     const user = getCurrentUser();
-    if (!user) {
-        const currentPath = `${window.location.pathname}${window.location.search}`;
-        authNav.innerHTML = `
-            <a href="${getLoginUrl(currentPath)}"
-                class="inline-flex items-center h-10 px-4 rounded-lg border border-slate-200 bg-white text-[#101a2e] text-sm font-medium hover:bg-slate-50 transition">
-                Sign In
-            </a>
-        `;
-        return;
-    }
+    const currentPath = `${window.location.pathname}${window.location.search}`;
+    const loginHref = getLoginUrl(currentPath);
 
-    const adminLink = user.role === "admin"
-        ? `<a href="./admin.html" class="inline-flex items-center h-10 px-3.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 text-sm font-semibold hover:bg-blue-100 transition">Admin</a>`
-        : "";
+    // Sync mobile menu auth section on small screens so header stays uncluttered
+    document.querySelectorAll("header details > div, header details > nav").forEach((menu) => {
+        menu.querySelector("[data-mobile-auth]")?.remove();
+        const section = document.createElement("div");
+        section.setAttribute("data-mobile-auth", "true");
+        section.className = "mt-1.5 pt-1.5 border-t border-slate-100 space-y-1";
 
-    authNav.innerHTML = `
-        ${adminLink}
-        <span class="hidden sm:inline-flex items-center gap-1.5 h-10 px-3 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">
-            <span class="w-2 h-2 rounded-full ${user.role === "admin" ? "bg-blue-600" : "bg-emerald-500"}"></span>
-            ${user.username}
-        </span>
-        <button id="signOutBtn" type="button"
-            class="h-10 px-3.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-sm font-medium hover:bg-slate-50 transition cursor-pointer">
-            Sign Out
-        </button>
-    `;
+        if (!user) {
+            section.innerHTML = `
+                <a href="${loginHref}" class="block px-3 py-2 rounded-lg text-blue-600 font-semibold hover:bg-blue-50">
+                    Sign In
+                </a>
+            `;
+        } else {
+            section.innerHTML = `
+                <a href="./account.html" class="block px-3 py-2 rounded-lg text-slate-700 font-medium hover:bg-slate-50">My Account</a>
+                <a href="./orders.html" class="block px-3 py-2 rounded-lg text-slate-700 font-medium hover:bg-slate-50">My Orders</a>
+                ${user.role === "admin" ? `<a href="./admin.html" class="block px-3 py-2 rounded-lg text-blue-600 font-semibold hover:bg-blue-50">Admin Dashboard</a>` : ""}
+            `;
+        }
 
-    const signOutBtn = document.getElementById("signOutBtn");
-    signOutBtn?.addEventListener("click", () => {
-        signOut();
-        updateCardCount();
-        window.location.reload();
+        menu.appendChild(section);
     });
+
+    if (authNav) {
+        if (!user) {
+            authNav.innerHTML = `
+                <a href="${loginHref}"
+                    class="hidden sm:inline-flex items-center h-10 px-4 rounded-lg border border-slate-200 bg-white text-[#101a2e] text-sm font-medium hover:bg-slate-50 transition whitespace-nowrap">
+                    Sign In
+                </a>
+            `;
+        } else {
+            const roleActionLink = user.role === "admin"
+                ? `<a href="./admin.html" class="hidden sm:inline-flex items-center h-10 px-3.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 text-sm font-semibold hover:bg-blue-100 transition whitespace-nowrap">Admin</a>`
+                : "";
+
+            authNav.innerHTML = `
+                ${roleActionLink}
+                <a href="./account.html"
+                    class="hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg border border-slate-200 bg-white text-[#101a2e] text-sm font-medium hover:bg-slate-50 transition whitespace-nowrap">
+                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                    </svg>
+                    <span>Account</span>
+                </a>
+            `;
+        }
+    }
 }
 
 function displayHomeBooks() {
@@ -96,3 +115,4 @@ renderAuthNav();
 displayHomeBooks();
 displayLatestBooks();
 updateCardCount();
+initScrollAnimations();

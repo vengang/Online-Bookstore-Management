@@ -37,7 +37,7 @@ export function createBookCard(book, showNewBadge = false) {
 
             </div>
 
-            <div class="mt-4 flex items-center justify-between gap-2">
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
 
                 <span class="text-lg font-bold text-slate-900">
                     $${book.price.toFixed(2)}
@@ -54,11 +54,11 @@ export function createBookCard(book, showNewBadge = false) {
 
             </div>
 
-            <div class="mt-3.5 grid grid-cols-2 gap-2.5">
+            <div class="mt-3.5 grid grid-cols-2 gap-2">
 
                 <a
                     href="./view_detail.html?id=${book.id}"
-                    class="h-9 flex items-center justify-center rounded-lg border border-slate-200 text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition">
+                    class="h-9 px-2 flex items-center justify-center rounded-lg border border-slate-200 text-slate-700 text-xs xl:text-sm font-medium hover:bg-slate-50 transition whitespace-nowrap">
 
                     View Details
 
@@ -67,7 +67,7 @@ export function createBookCard(book, showNewBadge = false) {
                 <button
                     type="button"
                     data-book-id="${book.id}"
-                    class="h-9 rounded-lg bg-blue-600 text-white text-xs sm:text-sm font-medium hover:bg-blue-700 transition">
+                    class="h-9 px-2 rounded-lg bg-blue-600 text-white text-xs xl:text-sm font-medium hover:bg-blue-700 transition cursor-pointer whitespace-nowrap">
 
                     Add to Cart
 

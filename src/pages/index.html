@@ -19,12 +19,13 @@
 
     <!-- Navbar -->
     <header class="sticky top-0 z-40 bg-[#f8fafc]/95 backdrop-blur border-b border-slate-200">
-        <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-6">
-            <a href="#home" class="flex items-center gap-2.5">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-6">
+            <a href="#home" class="flex items-center gap-2 sm:gap-2.5 shrink-0">
                 <span class="w-9 h-9 rounded-lg overflow-hidden border border-slate-200/80 bg-white shrink-0">
-                    <img src="../assets/images/logo.png" alt="BookNest logo" class="w-full h-full object-cover scale-125">
+                    <img src="../assets/images/logo.png" alt="BookNest logo"
+                        class="w-full h-full object-cover scale-125">
                 </span>
-                <span class="font-serif text-xl font-bold">BookNest</span>
+                <span class="font-serif text-lg sm:text-xl font-bold">BookNest</span>
             </a>
 
             <nav class="hidden md:flex items-center gap-8 text-sm text-slate-600" aria-label="Main">
@@ -33,25 +34,26 @@
                 <a href="./browsebook.html"
                     class="hover:text-[#101a2e] text-gray-600 transition-all duration-300 hover:text-blue-600 hover:-translate-y-1">Browser
                     Books</a>
-                <a href="#about"
-                    class="hover:text-[#101a2e] text-gray-600 transition-all duration-300 hover:text-blue-600 hover:-translate-y-1">About</a>
                 <a href="#shop"
                     class="hover:text-[#101a2e] text-gray-600 transition-all duration-300 hover:text-blue-600 hover:-translate-y-1">Shop</a>
+                <a href="./orders.html"
+                    class="hover:text-[#101a2e] text-gray-600 transition-all duration-300 hover:text-blue-600 hover:-translate-y-1">Order</a>
                 <a href="#contact"
                     class="hover:text-[#101a2e] text-gray-600 transition-all duration-300 hover:text-blue-600 hover:-translate-y-1">Contact
                     Us</a>
             </nav>
 
-            <div class="flex items-center gap-2">
-                <div id="auth-nav" class="flex items-center gap-2"></div>
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div id="auth-nav" class="flex items-center gap-1.5 sm:gap-2"></div>
                 <a href="./cart.html"
-                    class="flex items-center gap-2 h-10 px-4 rounded-lg bg-[#101a2e] text-white text-sm font-medium hover:bg-[#2a44d4] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a44d4]">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    class="flex items-center gap-1.5 sm:gap-2 h-9 sm:h-10 px-2.5 sm:px-4 rounded-lg bg-[#101a2e] text-white text-xs sm:text-sm font-medium hover:bg-[#2a44d4] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a44d4]">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
                         <circle cx="9" cy="21" r="1" />
                         <circle cx="20" cy="21" r="1" />
                         <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
                     </svg>
-                    Cart
+                    <span class="hidden sm:inline">Cart</span>
                     <span id="cardCount"
                         class="min-w-5 h-5 px-1.5 rounded-full bg-white text-[#101a2e] text-xs font-bold grid place-items-center">0</span>
                 </a>
@@ -59,7 +61,7 @@
                 <!-- Mobile menu (works without JavaScript) -->
                 <details class="md:hidden relative">
                     <summary
-                        class="list-none cursor-pointer w-10 h-10 grid place-items-center rounded-lg border border-slate-200 bg-white"
+                        class="list-none cursor-pointer w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-lg border border-slate-200 bg-white"
                         aria-label="Open menu">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M4 6h16M4 12h16M4 18h16" />
@@ -67,6 +69,9 @@
                     </summary>
                     <div
                         class="absolute right-0 mt-2 w-52 rounded-xl bg-white border border-slate-200 shadow-lg p-2 text-sm">
+                        <a href="#home" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50">Home</a>
+                        <a href="./browsebook.html" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50">Browse
+                            Books</a>
                         <a href="#shop" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50">Shop</a>
                         <a href="#why" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50">Why BookNest</a>
                         <a href="#about" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50">About</a>
@@ -79,25 +84,26 @@
     <main>
 
         <!-- Hero -->
-        <section id="home" class="border-b border-slate-200">
-            <div class="max-w-6xl mx-auto px-5 py-14 lg:py-20 grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center">
+        <section id="home" class="border-b border-slate-200 overflow-x-clip">
+            <div
+                class="max-w-6xl mx-auto px-4 sm:px-5 py-10 sm:py-14 lg:py-20 grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-14 items-center">
 
                 <div>
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">
                         Books worth staying up for.
                     </h1>
-                    <p class="mt-5 text-lg text-slate-600 max-w-md leading-relaxed">
+                    <p class="mt-4 sm:mt-5 text-base sm:text-lg text-slate-600 max-w-md leading-relaxed">
                         A small, carefully chosen shelf of technology, business, science and literature. Search by title
                         or author and have it delivered.
                     </p>
 
                     <form action="#shop"
-                        class="mt-8 flex max-w-lg rounded-xl bg-white border border-slate-200 focus-within:border-[#2a44d4] focus-within:ring-2 focus-within:ring-[#2a44d4]/20 transition">
+                        class="mt-6 sm:mt-8 flex max-w-lg min-w-0 rounded-xl bg-white border border-slate-200 focus-within:border-[#2a44d4] focus-within:ring-2 focus-within:ring-[#2a44d4]/20 transition">
                         <label for="hero-search" class="sr-only">Search books</label>
                         <input id="hero-search" type="search" placeholder="Search by title or author"
-                            class="flex-1 min-w-0 bg-transparent px-4 py-3.5 text-base outline-none placeholder:text-slate-400">
+                            class="flex-1 min-w-0 bg-transparent px-3.5 sm:px-4 py-3 sm:py-3.5 text-sm sm:text-base outline-none placeholder:text-slate-400">
                         <button type="submit"
-                            class="m-1.5 px-5 rounded-lg bg-[#101a2e] text-white text-sm font-medium hover:bg-[#2a44d4] transition">Search</button>
+                            class="m-1.5 px-3.5 sm:px-5 rounded-lg bg-[#101a2e] text-white text-xs sm:text-sm font-medium hover:bg-[#2a44d4] transition shrink-0">Search</button>
                     </form>
 
                     <p class="mt-5 text-sm text-slate-500">
@@ -107,7 +113,7 @@
                 </div>
 
                 <!-- Hero book showcase -->
-                <div class="relative mx-auto w-full max-w-[540px] h-[360px] sm:h-[440px] lg:h-[470px]"
+                <div class="relative mx-auto w-full max-w-[540px] h-[310px] sm:h-[440px] lg:h-[470px]"
                     aria-hidden="true">
 
                     <!-- Glow and floor shadow -->
@@ -222,25 +228,26 @@
         </section>
 
         <!-- Shop -->
-        <section id="shop" class="py-16 lg:py-20">
-            <div class="max-w-7xl mx-auto px-5">
+        <section id="shop" class="py-12 sm:py-16 lg:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-5">
                 <!-- display all book in home page -->
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-8">
                     <div>
-                        <h2 class="font-serif text-3xl font-bold text-slate-900">Shop books</h2>
-                        <p class="text-slate-600 mt-2">
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Shop books</h2>
+                        <p class="text-slate-600 mt-1.5 sm:mt-2 text-sm sm:text-base">
                             <span id="book-count">0</span> books
                         </p>
                     </div>
                     <!-- search for categoris  -->
-                    <div id="categoryFilter" class="flex flex-wrap items-center gap-3">
+                    <div id="categoryFilter"
+                        class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3 w-full md:w-auto">
                         <label for="shop-search" class="sr-only">Search books</label>
                         <input id="shop-search" type="search" placeholder="Search"
                             class="h-10 w-full sm:w-52 rounded-lg bg-white border border-slate-200 px-3.5 text-sm outline-none focus:border-blue-600">
 
                         <label for="sort" class="sr-only">Sort by</label>
                         <select id="sort"
-                            class="h-10 rounded-lg bg-white border border-slate-200 px-3 text-sm outline-none focus:border-blue-600">
+                            class="h-10 w-full sm:w-auto rounded-lg bg-white border border-slate-200 px-3 text-sm outline-none focus:border-blue-600">
                             <option value="featured">Featured</option>
                             <option value="price-low">Price: low to high</option>
                             <option value="price-high">Price: high to low</option>
@@ -250,7 +257,8 @@
                 </div>
 
                 <!-- Category filter -->
-                <div id="sortFilter" class="flex gap-2 overflow-x-auto pb-1 mb-10" role="group" aria-label="Categories">
+                <div id="sortFilter" class="flex flex-wrap gap-2 pb-1 mb-8 sm:mb-10" role="group"
+                    aria-label="Categories">
                     <button type="button" data-category="All"
                         class="category-btn shrink-0 h-9 px-4 rounded-full border border-slate-900 bg-slate-900 text-white text-sm font-medium">
                         All
@@ -288,8 +296,8 @@
         </section>
 
         <!-- Latest Arrivals -->
-        <section id="arrivals" class="py-16 lg:py-20 border-t border-slate-200">
-            <div class="max-w-7xl mx-auto px-5">
+        <section id="arrivals" class="py-12 sm:py-16 lg:py-20 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-5">
 
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                     <div>
@@ -301,21 +309,42 @@
                         </p>
                     </div>
 
-                    <a href="#shop" class="text-sm font-semibold text-blue-600 hover:text-blue-700 transition">
-                        Shop all books
-                    </a>
+                    <div class="flex items-center justify-between sm:justify-end gap-3">
+                        <div data-scroll-controls="latest-books" class="hidden items-center gap-2">
+                            <button type="button" data-scroll-dir="prev" aria-label="Scroll latest arrivals left"
+                                class="w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-700 grid place-items-center hover:bg-slate-50 disabled:opacity-35 disabled:cursor-not-allowed transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.75 19.5 8.25 12l7.5-7.5" />
+                                </svg>
+                            </button>
+                            <button type="button" data-scroll-dir="next" aria-label="Scroll latest arrivals right"
+                                class="w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-700 grid place-items-center hover:bg-slate-50 disabled:opacity-35 disabled:cursor-not-allowed transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <a href="#shop" class="text-sm font-semibold text-blue-600 hover:text-blue-700 transition">
+                            Shop all books
+                        </a>
+                    </div>
                 </div>
 
                 <div id="latest-books"
-                    class="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible lg:grid lg:grid-cols-4 lg:gap-6">
+                    class="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 -mx-4 px-4 sm:-mx-5 sm:px-5 lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible lg:grid lg:grid-cols-4 lg:gap-6">
                 </div>
 
             </div>
         </section>
 
         <!-- Why BookNest -->
-        <section id="why" class="border-y border-slate-200 py-16">
-            <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-3 gap-10">
+        <section id="why" class="border-y border-slate-200 py-12 sm:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-5 grid md:grid-cols-3 gap-8 sm:gap-10">
                 <div>
                     <h3 class="font-serif text-xl font-bold">Delivered fast</h3>
                     <p class="text-slate-600 mt-2 leading-relaxed">Orders are packed the same day and sent straight to
@@ -335,10 +364,10 @@
         </section>
 
         <!-- About -->
-        <section id="about" class="py-16 lg:py-24">
-            <div class="max-w-6xl mx-auto px-5">
+        <section id="about" class="py-12 sm:py-16 lg:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-5">
                 <div
-                    class="rounded-2xl bg-[#101a2e] text-white px-8 py-14 lg:px-16 lg:py-20 grid lg:grid-cols-[1.2fr_1fr] gap-10 items-center">
+                    class="rounded-2xl bg-[#101a2e] text-white px-6 py-10 sm:px-8 sm:py-14 lg:px-16 lg:py-20 grid lg:grid-cols-[1.2fr_1fr] gap-8 lg:gap-10 items-center">
                     <div>
                         <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">Every great journey begins
                             with a book.</h2>
@@ -385,9 +414,9 @@
             <div>
                 <h3 class="font-semibold text-sm">My account</h3>
                 <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
+                    <li><a href="./account.html" class="hover:text-[#101a2e]">My account</a></li>
                     <li><a href="./login.html" class="hover:text-[#101a2e]">Log in</a></li>
-                    <li><a href="#" class="hover:text-[#101a2e]">Register</a></li>
-                    <li><a href="#" class="hover:text-[#101a2e]">My orders</a></li>
+                    <li><a href="./orders.html" class="hover:text-[#101a2e]">My orders</a></li>
                 </ul>
             </div>
         </div>
