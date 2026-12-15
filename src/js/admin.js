@@ -1,4 +1,4 @@
-import { books as defaultBooks, getBooks, saveBooks, resetBooks, getOrders, updateOrderStatus } from "../books.js";
+import { books as defaultBooks, getBooks, saveBooks, getOrders, updateOrderStatus, deleteOrder } from "../store/booksStore.js";
 import { getCurrentUser, isAdmin, signOut, updateAccountProfile } from "./auth.js";
 import { showAlert } from "../components/customAlert.js";
 
@@ -67,7 +67,6 @@ const inventoryCount = document.getElementById("inventory-count");
 const ordersList = document.getElementById("admin-orders-list");
 const ordersCount = document.getElementById("orders-count");
 const orderFilterSelect = document.getElementById("admin-order-filter");
-const resetBtn = document.getElementById("reset-books-btn");
 
 function setSidebarOpen(isOpen) {
     if (!sidebar || !sidebarBackdrop) return;
@@ -290,6 +289,10 @@ function renderOrders() {
                             <option value="Cancelled" ${status === "Cancelled" ? "selected" : ""}>Cancelled</option>
                         </select>
                         <p class="font-bold text-slate-900 min-w-[68px] text-right">$${Number(order.total || 0).toFixed(2)}</p>
+                        <button type="button" data-admin-order-delete="${order.id}"
+                            class="h-8 px-2.5 rounded-lg border border-red-200 bg-white text-xs font-medium text-red-600 hover:bg-red-50 transition cursor-pointer">
+                            Delete
+                        </button>
                     </div>
                 </div>
             `;
@@ -402,13 +405,6 @@ tbody?.addEventListener("click", (event) => {
     }
 });
 
-resetBtn?.addEventListener("click", () => {
-    resetBooks();
-    resetFormState();
-    renderInventory();
-    showAlert("Demo book catalogue restored.", "success", { title: "Catalogue Reset" });
-});
-
 ordersList?.addEventListener("change", (event) => {
     const select = event.target.closest("select[data-admin-order-status]");
     if (!select) return;
@@ -419,6 +415,18 @@ ordersList?.addEventListener("change", (event) => {
         showAlert(`Order ${orderId} marked as ${updated.status}.`, "success", { title: "Order Updated" });
         renderInventory();
         renderOrders();
+    }
+});
+
+ordersList?.addEventListener("click", (event) => {
+    const deleteBtn = event.target.closest("button[data-admin-order-delete]");
+    if (!deleteBtn) return;
+
+    const orderId = deleteBtn.dataset.adminOrderDelete;
+    if (deleteOrder(orderId)) {
+        renderInventory();
+        renderOrders();
+        showAlert(`Order ${orderId} deleted.`, "info", { title: "Order Deleted" });
     }
 });
 

@@ -1,5 +1,5 @@
-import { getBooks } from "../books.js";
-import { createBookCard } from "../components/cardbook.js";
+import { getBooks } from "../store/booksStore.js";
+import { createBookCard } from "../components/bookGridCard.js";
 
 const similarBooks = document.getElementById('similar-books');
 

@@ -9,7 +9,7 @@ export const books = [
         category: "Technology",
         price: 38.00,
         stock: 18,
-        image: new URL("./assets/images/book1.png", import.meta.url).href,
+        image: new URL("../assets/images/book1.png", import.meta.url).href,
         description: "Learn how to design reliable, scalable, and maintainable data systems.",
         featured: true,
         newArrival: false
@@ -22,7 +22,7 @@ export const books = [
         category: "Business",
         price: 26.50,
         stock: 4,
-        image: new URL("./assets/images/book2.png", import.meta.url).href,
+        image: new URL("../assets/images/book2.png", import.meta.url).href,
         description: "Understand what makes an effective business strategy.",
         featured: true,
         newArrival: false
@@ -35,7 +35,7 @@ export const books = [
         category: "Science",
         price: 22.00,
         stock: 24,
-        image: new URL("./assets/images/book3.png", import.meta.url).href,
+        image: new URL("../assets/images/book3.png", import.meta.url).href,
         description: "Explore scientific progress and the growth of human knowledge.",
         featured: true,
         newArrival: false
@@ -48,7 +48,7 @@ export const books = [
         category: "Literature",
         price: 18.50,
         stock: 31,
-        image: new URL("./assets/images/book4.png", import.meta.url).href,
+        image: new URL("../assets/images/book4.png", import.meta.url).href,
         description: "A collection of imaginative descriptions of extraordinary cities.",
         featured: true,
         newArrival: false
@@ -61,7 +61,7 @@ export const books = [
         category: "Technology",
         price: 34.00,
         stock: 14,  
-        image: new URL("./assets/images/book5.png", import.meta.url).href,
+        image: new URL("../assets/images/book5.png", import.meta.url).href,
         description: "Practical advice for becoming a better software developer.",
         featured: true,
         newArrival: false
@@ -74,7 +74,7 @@ export const books = [
         category: "Business",
         price: 21.00,
         stock: 27,
-        image: new URL("./assets/images/book6.png", import.meta.url).href,
+        image: new URL("../assets/images/book6.png", import.meta.url).href,
         description: "Learn how to build and grow businesses through continuous innovation.",
         featured: true,
         newArrival: false
@@ -87,7 +87,7 @@ export const books = [
         category: "Science",
         price: 19.50,
         stock: 3,
-        image: new URL("./assets/images/book7.png", import.meta.url).href,
+        image: new URL("../assets/images/book7.png", import.meta.url).href,
         description: "An introduction to evolutionary biology and gene-centered evolution.",
         featured: true,
         newArrival: false
@@ -100,7 +100,7 @@ export const books = [
         category: "Literature",
         price: 17.00,
         stock: 19,
-        image: new URL("./assets/images/book8.png", import.meta.url).href,
+        image: new URL("../assets/images/book8.png", import.meta.url).href,
         description: "A celebrated multigenerational story set in the fictional town of Macondo.",
         featured: true,
         newArrival: false
@@ -113,7 +113,7 @@ export const books = [
         category: "Business",
         price: 16.50,
         stock: 22,
-        image: new URL("./assets/images/book9.png", import.meta.url).href,
+        image: new URL("../assets/images/book9.png", import.meta.url).href,
         description: "Learn how small daily habits can lead to remarkable improvements.",
         featured: false,
         newArrival: true
@@ -126,7 +126,7 @@ export const books = [
         category: "Science",
         price: 23.00,
         stock: 16,
-        image: new URL("./assets/images/book10.png", import.meta.url).href,
+        image: new URL("../assets/images/book10.png", import.meta.url).href,
         description: "Explore the history and development of humankind.",
         featured: false,
         newArrival: true
@@ -139,7 +139,7 @@ export const books = [
         category: "Literature",
         price: 20.00,
         stock: 5,
-        image: new URL("./assets/images/book11.png", import.meta.url).href,
+        image: new URL("../assets/images/book11.png", import.meta.url).href,
         description: "A science-fiction adventure about an astronaut on a critical mission.",
         featured: false,
         newArrival: true
@@ -152,7 +152,7 @@ export const books = [
         category: "Technology",
         price: 32.00,
         stock: 12,
-        image: new URL("./assets/images/book12.png", import.meta.url).href,
+        image: new URL("../assets/images/book12.png", import.meta.url).href,
         description: "Learn principles and practices for writing readable, maintainable code.",
         featured: false,
         newArrival: true
@@ -253,4 +253,14 @@ export function updateOrderStatus(orderId, nextStatus) {
     if (!updatedOrder) return null;
     localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(nextOrders));
     return updatedOrder;
+}
+
+export function deleteOrder(orderId) {
+    const orders = getOrders();
+    const target = orders.find((order) => order.id === orderId);
+    if (!target) return false;
+
+    const remaining = orders.filter((order) => order.id !== orderId);
+    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(remaining));
+    return true;
 }

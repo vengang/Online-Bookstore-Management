@@ -57,7 +57,7 @@ export function createBookCard(book, showNewBadge = false) {
             <div class="mt-3.5 grid grid-cols-2 gap-2">
 
                 <a
-                    href="./view_detail.html?id=${book.id}"
+                    href="./book-detail.html?id=${book.id}"
                     class="h-9 px-2 flex items-center justify-center rounded-lg border border-slate-200 text-slate-700 text-xs xl:text-sm font-medium hover:bg-slate-50 transition whitespace-nowrap">
 
                     View Details

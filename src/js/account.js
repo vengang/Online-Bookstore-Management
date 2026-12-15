@@ -1,5 +1,5 @@
-import { getBooks, getOrders } from "../books.js";
-import { getCard, updateCardCount } from "../addtocard.js";
+import { getBooks, getOrders } from "../store/booksStore.js";
+import { getCard, updateCardCount } from "../store/cartStore.js";
 import { getCurrentUser, updateAccountProfile, signOut, getLoginUrl } from "./auth.js";
 import { showAlert } from "../components/customAlert.js";
 
