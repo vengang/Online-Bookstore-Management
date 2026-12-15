@@ -1,5 +1,5 @@
-import { getCurrentUser, getLoginUrl } from "./js/auth.js";
-import { showAlert, showAuthPrompt } from "./components/customAlert.js";
+import { getCurrentUser, getLoginUrl } from "../js/auth.js";
+import { showAlert, showAuthPrompt } from "../components/customAlert.js";
 
 function getCartStorageKey() {
     const user = getCurrentUser();

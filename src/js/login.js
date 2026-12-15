@@ -1,5 +1,5 @@
 import { getCurrentUser, signIn, signOut } from "./auth.js";
-import { updateCardCount } from "../addtocard.js";
+import { updateCardCount } from "../store/cartStore.js";
 
 const loginForm = document.getElementById("login-form");
 const usernameInput = document.getElementById("username");
@@ -55,14 +55,6 @@ loginForm?.addEventListener("submit", (event) => {
 
     updateCardCount();
     window.location.href = getSafeRedirect(result.user.role);
-});
-
-document.querySelectorAll("button[data-demo-user]").forEach((button) => {
-    button.addEventListener("click", () => {
-        if (usernameInput) usernameInput.value = button.dataset.demoUser || "";
-        if (passwordInput) passwordInput.value = button.dataset.demoPass || "";
-        loginError?.classList.add("hidden");
-    });
 });
 
 signOutBtn?.addEventListener("click", () => {

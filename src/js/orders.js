@@ -1,4 +1,4 @@
-import { getBooks, getOrders, updateOrderStatus } from "../books.js";
+import { getBooks, getOrders, updateOrderStatus, deleteOrder } from "../store/booksStore.js";
 import { getCurrentUser, getLoginUrl } from "./auth.js";
 import { showAlert } from "../components/customAlert.js";
 
@@ -45,6 +45,10 @@ function createOrderCard(order, isAdminView) {
                     <option value="Cancelled" ${status === "Cancelled" ? "selected" : ""}>Cancelled</option>
                 </select>
             </label>
+            <button type="button" data-delete-order="${order.id}"
+                class="h-8 px-3 rounded-lg border border-red-200 bg-white text-xs font-medium text-red-600 hover:bg-red-50 transition cursor-pointer">
+                Delete
+            </button>
         `
         : "";
 
@@ -84,12 +88,12 @@ function createOrderCard(order, isAdminView) {
                             <div class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
                                 <div class="flex items-center gap-3.5 min-w-0">
                                     ${cover ? `
-                                        <a href="./view_detail.html?id=${item.id}" class="w-12 h-16 rounded-lg overflow-hidden bg-slate-100 shrink-0 block">
+                                        <a href="./book-detail.html?id=${item.id}" class="w-12 h-16 rounded-lg overflow-hidden bg-slate-100 shrink-0 block">
                                             <img src="${cover}" alt="${item.title}" class="w-full h-full object-cover" />
                                         </a>
                                     ` : ""}
                                     <div class="min-w-0">
-                                        <a href="./view_detail.html?id=${item.id}" class="font-semibold text-sm text-slate-900 hover:text-blue-600 transition-colors block truncate">
+                                        <a href="./book-detail.html?id=${item.id}" class="font-semibold text-sm text-slate-900 hover:text-blue-600 transition-colors block truncate">
                                             ${item.title}
                                         </a>
                                         <p class="text-xs text-slate-500 mt-0.5">
@@ -200,6 +204,16 @@ ordersList?.addEventListener("change", (event) => {
 });
 
 ordersList?.addEventListener("click", (event) => {
+    const deleteBtn = event.target.closest("button[data-delete-order]");
+    if (deleteBtn) {
+        const orderId = deleteBtn.dataset.deleteOrder;
+        if (deleteOrder(orderId)) {
+            showAlert(`Order ${orderId} deleted.`, "info", { title: "Order Deleted" });
+            renderOrdersPage();
+        }
+        return;
+    }
+
     const cancelBtn = event.target.closest("button[data-cancel-order]");
     if (!cancelBtn) return;
 

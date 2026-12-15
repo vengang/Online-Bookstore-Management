@@ -1,4 +1,4 @@
-import { getBooks, decrementBookStock, recordOrder } from "../books.js";
+import { getBooks, decrementBookStock, recordOrder } from "../store/booksStore.js";
 import { getCurrentUser, getLoginUrl } from "./auth.js";
 import { showAlert } from "../components/customAlert.js";
 import {
@@ -7,7 +7,7 @@ import {
     removeFromCard,
     clearCard,
     updateCardCount
-} from "../addtocard.js";
+} from "../store/cartStore.js";
 
 const DISCOUNT_THRESHOLD = 50;
 const DISCOUNT_RATE = 0.10;
@@ -50,7 +50,7 @@ function createCartItemRow(item) {
 
     return `
         <article class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-xs flex flex-row gap-3.5 sm:gap-5">
-            <a href="./view_detail.html?id=${item.id}" class="w-20 sm:w-28 aspect-[4/5] shrink-0 rounded-xl overflow-hidden bg-slate-100 block">
+            <a href="./book-detail.html?id=${item.id}" class="w-20 sm:w-28 aspect-[4/5] shrink-0 rounded-xl overflow-hidden bg-slate-100 block">
                 <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
             </a>
 
@@ -61,7 +61,7 @@ function createCartItemRow(item) {
                             ${item.category}
                         </span>
                         <h2 class="mt-1.5 font-bold text-lg text-slate-900 leading-snug">
-                            <a href="./view_detail.html?id=${item.id}" class="hover:text-blue-600 transition-colors">
+                            <a href="./book-detail.html?id=${item.id}" class="hover:text-blue-600 transition-colors">
                                 ${item.title}
                             </a>
                         </h2>

@@ -1,6 +1,6 @@
-import { getBooks } from "../books.js";
-import { createBookCard } from "../components/cardbook.js";
-import { createBookListItem } from "../components/listCardBooks.js";
+import { getBooks } from "../store/booksStore.js";
+import { createBookCard } from "../components/bookGridCard.js";
+import { createBookListItem } from "../components/bookListCard.js";
 
 const searchInput = document.getElementById("browse-search");
 const categorySelect = document.getElementById("browse-category");

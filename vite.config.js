@@ -6,8 +6,10 @@ function pagesRedirectPlugin() {
   const redirects = {
     '/': '/src/pages/index.html',
     '/index.html': '/src/pages/index.html',
-    '/browsebook.html': '/src/pages/browsebook.html',
-    '/view_detail.html': '/src/pages/view_detail.html',
+    '/browse-books.html': '/src/pages/browse-books.html',
+    '/browsebook.html': '/src/pages/browse-books.html',
+    '/book-detail.html': '/src/pages/book-detail.html',
+    '/view_detail.html': '/src/pages/book-detail.html',
     '/cart.html': '/src/pages/cart.html',
     '/orders.html': '/src/pages/orders.html',
     '/account.html': '/src/pages/account.html',
@@ -41,8 +43,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(process.cwd(), 'src/pages/index.html'),
-        browsebook: resolve(process.cwd(), 'src/pages/browsebook.html'),
-        view_detail: resolve(process.cwd(), 'src/pages/view_detail.html'),
+        browseBooks: resolve(process.cwd(), 'src/pages/browse-books.html'),
+        bookDetail: resolve(process.cwd(), 'src/pages/book-detail.html'),
         cart: resolve(process.cwd(), 'src/pages/cart.html'),
         orders: resolve(process.cwd(), 'src/pages/orders.html'),
         account: resolve(process.cwd(), 'src/pages/account.html'),

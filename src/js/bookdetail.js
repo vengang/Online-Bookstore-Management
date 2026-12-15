@@ -1,6 +1,6 @@
-import { getBooks } from '../books.js';
-import { createCardDetail } from '../components/cardbookdetail.js';
-import { addToCart, updateCartCount } from '../addtocard.js';
+import { getBooks } from '../store/booksStore.js';
+import { createCardDetail } from '../components/bookDetailCard.js';
+import { addToCart, updateCartCount } from '../store/cartStore.js';
 const bookdetail = document.getElementById('book-detail');
 // get book id from url
 const params = new URLSearchParams(window.location.search);
@@ -60,7 +60,7 @@ if (selectedBook) {
             <p class="text-slate-500 mt-2">
                 The book you are looking for does not exist.
             </p>
-            <a href="./browsebook.html"
+            <a href="./browse-books.html"
                 class="inline-block mt-5 text-blue-600 hover:underline">
                 Back to Books
             </a>

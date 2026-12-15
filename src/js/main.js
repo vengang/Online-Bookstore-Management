@@ -1,9 +1,9 @@
 
 // import book data and component
 
-import { getBooks } from "../books.js";
-import { createBookCard } from "../components/cardbook.js";
-import { addToCard, updateCardCount } from "../addtocard.js";
+import { getBooks } from "../store/booksStore.js";
+import { createBookCard } from "../components/bookGridCard.js";
+import { addToCard, updateCardCount } from "../store/cartStore.js";
 import { getCurrentUser, signOut, getLoginUrl } from "./auth.js";
 import { initScrollAnimations } from "./scrollAnimations.js";
 

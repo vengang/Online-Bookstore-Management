@@ -50,7 +50,7 @@ export function createBookListItem(book) {
                     <span class="text-lg font-bold text-slate-900">$${book.price.toFixed(2)}</span>
 
                     <div class="flex items-center gap-2.5">
-                        <a href="./view_detail.html?id=${book.id}"
+                        <a href="./book-detail.html?id=${book.id}"
                             class="h-9 px-4 flex items-center justify-center rounded-lg border border-slate-200 text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition">
                             View Details
                         </a>

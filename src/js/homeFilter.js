@@ -1,6 +1,6 @@
 
-import { getBooks } from "../books.js";
-import { createBookCard } from "../components/cardbook.js";
+import { getBooks } from "../store/booksStore.js";
+import { createBookCard } from "../components/bookGridCard.js";
 
 // get ele
 const bookList = document.getElementById("book-list");
