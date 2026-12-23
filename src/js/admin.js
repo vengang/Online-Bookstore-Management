@@ -67,14 +67,14 @@ const inventoryCount = document.getElementById("inventory-count");
 const ordersList = document.getElementById("admin-orders-list");
 const ordersCount = document.getElementById("orders-count");
 const orderFilterSelect = document.getElementById("admin-order-filter");
-
+// responsive mobile app
 function setSidebarOpen(isOpen) {
     if (!sidebar || !sidebarBackdrop) return;
     sidebar.classList.toggle("-translate-x-full", !isOpen);
     sidebar.classList.toggle("translate-x-0", isOpen);
     sidebarBackdrop.classList.toggle("hidden", !isOpen);
 }
-
+// swtich dashborad page
 function showTab(tabName) {
     const resolved = TAB_TITLES[tabName] ? tabName : "overview";
 
@@ -96,14 +96,14 @@ function showTab(tabName) {
 
     setSidebarOpen(false);
 }
-
+// automatic generation book-cover option inside html select ele
 function populateCoverOptions() {
     if (!coverSelect) return;
     coverSelect.innerHTML = defaultBooks
         .map((book, idx) => `<option value="${book.image}">Cover ${idx + 1} — ${book.title}</option>`)
         .join("");
 }
-
+// clear form 
 function resetFormState() {
     form?.reset();
     if (idInput) idInput.value = "";
@@ -111,7 +111,7 @@ function resetFormState() {
     if (saveBookBtn) saveBookBtn.textContent = "Add Book";
     cancelEditBtn?.classList.add("hidden");
 }
-
+// automatic generate id bk...
 function generateNextBookId(currentBooks) {
     const maxNum = currentBooks.reduce((max, book) => {
         const match = /^BK-(\d+)$/.exec(book.id);
@@ -119,7 +119,7 @@ function generateNextBookId(currentBooks) {
     }, 0);
     return `BK-${String(maxNum + 1).padStart(3, "0")}`;
 }
-
+// display dashborad low stock + recent books
 function renderStatsAndOverview(currentBooks, orders) {
     const totalStock = currentBooks.reduce((sum, book) => sum + book.stock, 0);
     const lowStockBooks = currentBooks.filter((book) => book.stock <= 5);
@@ -174,7 +174,7 @@ function renderStatsAndOverview(currentBooks, orders) {
         }
     }
 }
-
+// Ui book inventroy and search category fiillter
 function renderInventory() {
     const currentBooks = getBooks();
     const orders = getOrders();
@@ -249,7 +249,7 @@ function renderInventory() {
         `;
     }).join("");
 }
-
+// dispaly customer orders and filter by status
 function renderOrders() {
     if (!ordersList) return;
     const allOrders = getOrders();
@@ -302,10 +302,12 @@ function renderOrders() {
 }
 
 // Events
+// responsesive
 menuBtn?.addEventListener("click", () => setSidebarOpen(true));
 closeBtn?.addEventListener("click", () => setSidebarOpen(false));
 sidebarBackdrop?.addEventListener("click", () => setSidebarOpen(false));
 
+// sidebar navigation
 navButtons.forEach((button) => {
     button.addEventListener("click", () => showTab(button.dataset.adminTab));
 });
@@ -314,6 +316,7 @@ document.querySelectorAll("[data-jump-tab]").forEach((button) => {
     button.addEventListener("click", () => showTab(button.dataset.jumpTab));
 });
 
+// add books
 quickAddBtn?.addEventListener("click", () => {
     resetFormState();
     showTab("book-form");
@@ -327,7 +330,7 @@ signOutBtn?.addEventListener("click", () => {
 invSearchInput?.addEventListener("input", renderInventory);
 invCategorySelect?.addEventListener("change", renderInventory);
 orderFilterSelect?.addEventListener("change", renderOrders);
-
+// book form submite
 form?.addEventListener("submit", (event) => {
     event.preventDefault();
     const currentBooks = getBooks();
@@ -367,6 +370,7 @@ cancelEditBtn?.addEventListener("click", () => {
     showTab("inventory");
 });
 
+// edit and deletae books
 tbody?.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-admin-action]");
     if (!button) return;
@@ -418,6 +422,7 @@ ordersList?.addEventListener("change", (event) => {
     }
 });
 
+// admin update + order's staus
 ordersList?.addEventListener("click", (event) => {
     const deleteBtn = event.target.closest("button[data-admin-order-delete]");
     if (!deleteBtn) return;
