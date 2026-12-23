@@ -124,7 +124,7 @@ function createOrderCard(order, isAdminView) {
         </article>
     `;
 }
-
+// contorl page 
 function renderOrdersPage() {
     if (!ordersList) return;
 
@@ -155,7 +155,7 @@ function renderOrdersPage() {
         ? allOrders
         : allOrders.filter((order) => order.username === user.username);
 
-    const visibleOrders = activeStatusFilter === "All"
+    const visibleOrders = activeStatusFilter === "All"  
         ? scopedOrders
         : scopedOrders.filter((order) => (order.status || "Processing") === activeStatusFilter);
 
